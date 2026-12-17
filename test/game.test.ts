@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { audioKey } from '../shared/hash.js';
+import { tight } from '../shared/jp.js';
 import { emptyState, mergeState, validState } from '../shared/merge.js';
 import { course, units } from '../src/lib/course';
 import { activeDays, BOX, boxes, canIce, DEALS, deal, grains, ICE_COST, ITEMS, itemById, km, loot, monday, month, MONTH_GOAL, outfit, owned, ownedCount, pickQuests, pieces, quests, records, SETS, SLOTS, STAKE, stopsAt, trip, week, weekPart, wish, type Kind } from '../src/lib/game';
@@ -21,7 +22,7 @@ test('дорога: остановки идут по возрастанию, у 
   expect(course.trip[0].km).toBe(0);
   course.trip.forEach((s, i) => { if (i) expect(s.km).toBeGreaterThan(course.trip[i - 1].km); expect(hasScene(s.scene), s.scene).toBe(true); expect(s.fact.length).toBeGreaterThan(20); });
   expect(new Set(course.trip.map((s) => s.id)).size).toBe(24);
-  for (const t of tripAudio()) expect(existsSync(`public/a/${audioKey(t)}.mp3`), t).toBe(true);
+  for (const t of tripAudio()) expect(existsSync(`public/a/${audioKey(tight(t))}.mp3`), t).toBe(true);
 });
 test('дорога: место и остаток считаются верно на всём пути', () => {
   for (let n = 0; n <= course.trip.at(-1)!.km + 50; n += 7) {
@@ -82,7 +83,7 @@ test('гардероб: наборы полные, особые вещи не п
   }
   expect(ITEMS.filter((x) => x.month).map((x) => x.month).sort((a, b) => a! - b!)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   for (const x of ITEMS) { expect(x.cost > 0, x.id).toBe(!x.prize && !x.month && !x.ach); if (x.ach) expect(ACHIEVEMENTS.some((a) => a.id === x.ach), x.ach).toBe(true); }
-  for (const t of wardrobeAudio()) expect(existsSync(`public/a/${audioKey(t)}.mp3`), t).toBe(true);
+  for (const t of wardrobeAudio()) expect(existsSync(`public/a/${audioKey(tight(t))}.mp3`), t).toBe(true);
 });
 test('гардероб: расцветка за набор, вещь месяца и вещь за награду', () => {
   const s = SETS[0], prize = ITEMS.find((x) => x.prize === s.id)!, led = Object.fromEntries(pieces(s.id).map((x) => [`buy:${x.id}`, 0]));

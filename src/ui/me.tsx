@@ -112,7 +112,7 @@ function Calendar({ p }: { p: Progress }) {
   return <div class="cal" role="img" aria-label="Занятия за 12 недель">{cells.map((c) => <i key={c.k} class={c.l} title={`${c.k.split('-').reverse().join('.')}: ${c.l === 'ice' ? 'заморозка' : `${Math.round(c.m / 60000)} мин`}`} />)}</div>;
 }
 
-const AUDIO_MB = 115;
+const AUDIO_MB = 100;
 function Offline() {
   const [st, setSt] = useState<{ have: number; all: number } | null>(null);
   const [busy, setBusy] = useState<AbortController | null>(null);
