@@ -1,0 +1,7 @@
+node_modules
+dist
+data
+.voice
+*.log
+*.tmp
+scripts/audio-report.txt

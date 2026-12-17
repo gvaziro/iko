@@ -1,0 +1,5 @@
+# Замени адрес на свой домен. Сертификат HTTPS Caddy получит и продлит сам.
+iko.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8090
+}

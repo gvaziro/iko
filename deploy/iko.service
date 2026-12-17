@@ -1,0 +1,16 @@
+[Unit]
+Description=Iko
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/iko
+ExecStart=/usr/bin/node server/index.mjs
+Environment=PORT=8090
+User=iko
+Restart=on-failure
+ProtectSystem=full
+ReadWritePaths=/opt/iko/data
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
